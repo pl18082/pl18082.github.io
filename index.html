@@ -50,7 +50,7 @@
         position: relative;
         z-index: 1;
         min-block-size: 100dvb;
-        max-inline-size: 860px;
+        max-inline-size: 960px;
         margin-inline: auto;
         padding: max(32px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
         display: flex;
@@ -61,7 +61,7 @@
 
       .tiles {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
       }
 
@@ -144,6 +144,14 @@
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
       }
 
+      .preview-relativity {
+        background:
+          linear-gradient(180deg, rgba(5, 6, 10, 0.04) 0%, rgba(5, 6, 10, 0.34) 100%),
+          url('./relativity-bg.jpg');
+        background-size: cover;
+        background-position: center 52%;
+      }
+
       .preview-photo {
         background:
           linear-gradient(180deg, rgba(5, 6, 10, 0.08) 0%, rgba(5, 6, 10, 0.48) 100%),
@@ -202,6 +210,15 @@
         color: var(--subtle);
       }
 
+      @media (max-width: 780px) {
+        .tiles {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tile-relativity {
+          grid-column: 1 / -1;
+        }
+      }
+
       @media (max-width: 560px) {
         .page {
           justify-content: flex-start;
@@ -210,7 +227,8 @@
         .tiles {
           grid-template-columns: 1fr;
         }
-        .tile.is-wide {
+        .tile.is-wide,
+        .tile-relativity {
           grid-column: auto;
         }
       }
@@ -242,6 +260,17 @@
             <div>
               <h2 class="tile-title">Chandlers</h2>
               <p class="tile-desc">Three-round card game</p>
+            </div>
+            <span class="tile-action">Play →</span>
+          </div>
+        </a>
+
+        <a class="card tile tile-relativity" href="/relativistic-explorer/">
+          <div class="tile-preview preview-relativity"></div>
+          <div class="tile-body">
+            <div>
+              <h2 class="tile-title">Relativistic Canterbury</h2>
+              <p class="tile-desc">Walk Canterbury near lightspeed</p>
             </div>
             <span class="tile-action">Play →</span>
           </div>
